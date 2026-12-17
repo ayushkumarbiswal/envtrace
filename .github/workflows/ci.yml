@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+        include:
+          - os: windows-latest
+            python: "3.13"
+          - os: macos-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync
+      - run: uv run ruff check src tests
+      - run: uv run ruff format --check src tests
+      - run: uv run pytest
+
+  registry:
+    # Every registry variable must exist in the current release of its SDK.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync
+      - run: >
+          uv pip install openai anthropic google-genai mistralai groq cohere pinecone
+          huggingface_hub langchain langchain-openai langchain-anthropic langchain-google-genai
+          langchain-huggingface langsmith litellm boto3 azure-identity google-auth sentry-sdk
+          twilio llama-index-llms-openai llama-index-llms-azure-openai crewai crewai-tools
+          tavily-python chainlit
+      - run: uv run pytest tests/test_registry_sources.py -rs
