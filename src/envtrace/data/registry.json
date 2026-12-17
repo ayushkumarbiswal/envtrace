@@ -1,0 +1,1340 @@
+{
+ "version": 1,
+ "integrations": [
+  {
+   "id": "openai",
+   "label": "OpenAI",
+   "dist": "openai",
+   "module": "openai",
+   "names": [
+    "OpenAI",
+    "AsyncOpenAI"
+   ],
+   "docs": "https://github.com/openai/openai-python#usage",
+   "vars": [
+    {
+     "name": "OPENAI_API_KEY",
+     "required": true,
+     "params": [
+      "api_key"
+     ],
+     "position": 0
+    },
+    {
+     "name": "OPENAI_BASE_URL",
+     "required": false,
+     "params": [
+      "base_url"
+     ]
+    },
+    {
+     "name": "OPENAI_ORG_ID",
+     "required": false,
+     "params": [
+      "organization"
+     ]
+    },
+    {
+     "name": "OPENAI_PROJECT_ID",
+     "required": false,
+     "params": [
+      "project"
+     ]
+    }
+   ],
+   "call_prefixes": [
+    "openai.chat.",
+    "openai.completions.",
+    "openai.embeddings.",
+    "openai.images.",
+    "openai.audio.",
+    "openai.responses.",
+    "openai.moderations.",
+    "openai.files.",
+    "openai.beta.",
+    "openai.ChatCompletion.",
+    "openai.Completion.",
+    "openai.Embedding.",
+    "openai.Image.",
+    "openai.Audio.",
+    "openai.Moderation."
+   ]
+  },
+  {
+   "id": "azure-openai",
+   "label": "Azure OpenAI (openai SDK)",
+   "dist": "openai",
+   "module": "openai",
+   "names": [
+    "AzureOpenAI",
+    "AsyncAzureOpenAI"
+   ],
+   "docs": "https://learn.microsoft.com/azure/ai-foundry/openai/supported-languages",
+   "vars": [
+    {
+     "name": "AZURE_OPENAI_API_KEY",
+     "required": true,
+     "params": [
+      "api_key"
+     ],
+     "suppressed_by": [
+      "azure_ad_token",
+      "azure_ad_token_provider"
+     ]
+    },
+    {
+     "name": "AZURE_OPENAI_ENDPOINT",
+     "required": true,
+     "params": [
+      "azure_endpoint",
+      "base_url"
+     ]
+    },
+    {
+     "name": "OPENAI_API_VERSION",
+     "required": true,
+     "params": [
+      "api_version"
+     ],
+     "note": "Azure needs this even though the name starts with OPENAI_"
+    },
+    {
+     "name": "AZURE_OPENAI_AD_TOKEN",
+     "required": false,
+     "params": [
+      "azure_ad_token",
+      "azure_ad_token_provider"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anthropic",
+   "label": "Anthropic",
+   "dist": "anthropic",
+   "module": "anthropic",
+   "names": [
+    "Anthropic",
+    "AsyncAnthropic"
+   ],
+   "docs": "https://github.com/anthropics/anthropic-sdk-python#usage",
+   "vars": [
+    {
+     "name": "ANTHROPIC_API_KEY",
+     "required": true,
+     "params": [
+      "api_key",
+      "auth_token"
+     ]
+    },
+    {
+     "name": "ANTHROPIC_BASE_URL",
+     "required": false,
+     "params": [
+      "base_url"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "google-genai",
+   "label": "Google Gemini (google-genai)",
+   "dist": "google-genai",
+   "module": "google.genai",
+   "names": [
+    "Client"
+   ],
+   "docs": "https://googleapis.github.io/python-genai/",
+   "vars": [
+    {
+     "name": "GEMINI_API_KEY",
+     "required": true,
+     "params": [
+      "api_key",
+      "vertexai",
+      "credentials"
+     ],
+     "alternatives": [
+      "GOOGLE_API_KEY"
+     ],
+     "note": "GOOGLE_API_KEY also works"
+    },
+    {
+     "name": "GOOGLE_GENAI_USE_VERTEXAI",
+     "required": false,
+     "params": [
+      "vertexai"
+     ]
+    },
+    {
+     "name": "GOOGLE_CLOUD_PROJECT",
+     "required": false,
+     "params": [
+      "project"
+     ],
+     "note": "Vertex AI only"
+    },
+    {
+     "name": "GOOGLE_CLOUD_LOCATION",
+     "required": false,
+     "params": [
+      "location"
+     ],
+     "note": "Vertex AI only"
+    }
+   ]
+  },
+  {
+   "id": "mistral",
+   "label": "Mistral",
+   "dist": "mistralai",
+   "module": "mistralai",
+   "names": [
+    "Mistral"
+   ],
+   "docs": "https://github.com/mistralai/client-python",
+   "vars": [
+    {
+     "name": "MISTRAL_API_KEY",
+     "required": true,
+     "params": [
+      "api_key"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "groq",
+   "label": "Groq",
+   "dist": "groq",
+   "module": "groq",
+   "names": [
+    "Groq",
+    "AsyncGroq"
+   ],
+   "docs": "https://github.com/groq/groq-python",
+   "vars": [
+    {
+     "name": "GROQ_API_KEY",
+     "required": true,
+     "params": [
+      "api_key"
+     ]
+    },
+    {
+     "name": "GROQ_BASE_URL",
+     "required": false,
+     "params": [
+      "base_url"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cohere",
+   "label": "Cohere",
+   "dist": "cohere",
+   "module": "cohere",
+   "names": [
+    "Client",
+    "ClientV2",
+    "AsyncClient",
+    "AsyncClientV2"
+   ],
+   "docs": "https://github.com/cohere-ai/cohere-python",
+   "vars": [
+    {
+     "name": "CO_API_KEY",
+     "required": true,
+     "params": [
+      "api_key"
+     ],
+     "position": 0,
+     "alternatives": [
+      "COHERE_API_KEY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pinecone",
+   "label": "Pinecone",
+   "dist": "pinecone",
+   "module": "pinecone",
+   "names": [
+    "Pinecone",
+    "PineconeAsyncio"
+   ],
+   "docs": "https://docs.pinecone.io/reference/python-sdk",
+   "vars": [
+    {
+     "name": "PINECONE_API_KEY",
+     "required": true,
+     "params": [
+      "api_key"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "huggingface",
+   "label": "Hugging Face Hub",
+   "dist": "huggingface-hub",
+   "module": "huggingface_hub",
+   "names": [
+    "InferenceClient",
+    "AsyncInferenceClient",
+    "HfApi"
+   ],
+   "docs": "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables",
+   "vars": [
+    {
+     "name": "HF_TOKEN",
+     "required": false,
+     "params": [
+      "token",
+      "api_key"
+     ],
+     "note": "needed for gated models, private repos and most inference providers"
+    }
+   ]
+  },
+  {
+   "id": "langchain-openai",
+   "label": "LangChain OpenAI",
+   "dist": "langchain-openai",
+   "module": "langchain_openai",
+   "names": [
+    "ChatOpenAI",
+    "OpenAIEmbeddings",
+    "OpenAI"
+   ],
+   "docs": "https://python.langchain.com/docs/integrations/chat/openai/",
+   "vars": [
+    {
+     "name": "OPENAI_API_KEY",
+     "required": true,
+     "params": [
+      "api_key",
+      "openai_api_key"
+     ]
+    },
+    {
+     "name": "OPENAI_API_BASE",
+     "required": false,
+     "params": [
+      "base_url",
+      "openai_api_base"
+     ]
+    },
+    {
+     "name": "OPENAI_ORG_ID",
+     "required": false,
+     "params": [
+      "organization",
+      "openai_organization"
+     ]
+    }
+   ],
+   "also_modules": [
+    "langchain",
+    "langchain_community"
+   ]
+  },
+  {
+   "id": "langchain-azure-openai",
+   "label": "LangChain Azure OpenAI",
+   "dist": "langchain-openai",
+   "module": "langchain_openai",
+   "names": [
+    "AzureChatOpenAI",
+    "AzureOpenAIEmbeddings",
+    "AzureOpenAI"
+   ],
+   "docs": "https://python.langchain.com/docs/integrations/chat/azure_chat_openai/",
+   "vars": [
+    {
+     "name": "AZURE_OPENAI_API_KEY",
+     "required": true,
+     "params": [
+      "api_key",
+      "openai_api_key"
+     ],
+     "suppressed_by": [
+      "azure_ad_token",
+      "azure_ad_token_provider"
+     ]
+    },
+    {
+     "name": "AZURE_OPENAI_ENDPOINT",
+     "required": true,
+     "params": [
+      "azure_endpoint"
+     ]
+    },
+    {
+     "name": "OPENAI_API_VERSION",
+     "required": true,
+     "params": [
+      "api_version",
+      "openai_api_version"
+     ],
+     "note": "Azure needs this even though the name starts with OPENAI_"
+    }
+   ],
+   "also_modules": [
+    "langchain",
+    "langchain_community"
+   ]
+  },
+  {
+   "id": "langchain-anthropic",
+   "label": "LangChain Anthropic",
+   "dist": "langchain-anthropic",
+   "module": "langchain_anthropic",
+   "names": [
+    "ChatAnthropic"
+   ],
+   "docs": "https://python.langchain.com/docs/integrations/chat/anthropic/",
+   "vars": [
+    {
+     "name": "ANTHROPIC_API_KEY",
+     "required": true,
+     "params": [
+      "api_key",
+      "anthropic_api_key"
+     ]
+    }
+   ],
+   "also_modules": [
+    "langchain",
+    "langchain_community"
+   ]
+  },
+  {
+   "id": "langchain-google-genai",
+   "label": "LangChain Google Gemini",
+   "dist": "langchain-google-genai",
+   "module": "langchain_google_genai",
+   "names": [
+    "ChatGoogleGenerativeAI",
+    "GoogleGenerativeAIEmbeddings"
+   ],
+   "docs": "https://python.langchain.com/docs/integrations/chat/google_generative_ai/",
+   "vars": [
+    {
+     "name": "GOOGLE_API_KEY",
+     "required": true,
+     "params": [
+      "google_api_key",
+      "api_key"
+     ],
+     "alternatives": [
+      "GEMINI_API_KEY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "litellm",
+   "label": "LiteLLM",
+   "dist": "litellm",
+   "module": "litellm",
+   "names": [
+    "completion",
+    "acompletion",
+    "embedding",
+    "aembedding",
+    "text_completion",
+    "atext_completion",
+    "responses",
+    "aresponses"
+   ],
+   "docs": "https://docs.litellm.ai/docs/providers",
+   "model_routing": [
+    {
+     "prefixes": [
+      "azure/"
+     ],
+     "vars": [
+      {
+       "name": "AZURE_API_KEY",
+       "required": true,
+       "params": [
+        "api_key",
+        "azure_ad_token"
+       ]
+      },
+      {
+       "name": "AZURE_API_BASE",
+       "required": true,
+       "params": [
+        "api_base",
+        "base_url"
+       ]
+      },
+      {
+       "name": "AZURE_API_VERSION",
+       "required": true,
+       "params": [
+        "api_version"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "anthropic/",
+      "claude-"
+     ],
+     "vars": [
+      {
+       "name": "ANTHROPIC_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "gemini/"
+     ],
+     "vars": [
+      {
+       "name": "GEMINI_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "groq/"
+     ],
+     "vars": [
+      {
+       "name": "GROQ_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "mistral/"
+     ],
+     "vars": [
+      {
+       "name": "MISTRAL_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "cohere/",
+      "command-"
+     ],
+     "vars": [
+      {
+       "name": "COHERE_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "bedrock/"
+     ],
+     "vars": [
+      {
+       "name": "AWS_ACCESS_KEY_ID",
+       "required": false,
+       "params": [
+        "aws_access_key_id"
+       ],
+       "note": "not needed with an IAM role or AWS profile"
+      },
+      {
+       "name": "AWS_SECRET_ACCESS_KEY",
+       "required": false,
+       "params": [
+        "aws_secret_access_key"
+       ]
+      },
+      {
+       "name": "AWS_REGION_NAME",
+       "required": true,
+       "params": [
+        "aws_region_name"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "openai/",
+      "gpt-",
+      "o1",
+      "o3",
+      "o4",
+      "text-embedding-"
+     ],
+     "vars": [
+      {
+       "name": "OPENAI_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aws",
+   "label": "AWS (boto3)",
+   "dist": "botocore",
+   "module": "boto3",
+   "names": [
+    "client",
+    "resource",
+    "Session"
+   ],
+   "docs": "https://boto3.amazonaws.com/v1/documentation/api/latest/guide/configuration.html",
+   "vars": [
+    {
+     "name": "AWS_ACCESS_KEY_ID",
+     "required": false,
+     "params": [
+      "aws_access_key_id"
+     ],
+     "note": "not needed with an IAM role, SSO or an AWS profile"
+    },
+    {
+     "name": "AWS_SECRET_ACCESS_KEY",
+     "required": false,
+     "params": [
+      "aws_secret_access_key"
+     ]
+    },
+    {
+     "name": "AWS_SESSION_TOKEN",
+     "required": false,
+     "params": [
+      "aws_session_token"
+     ]
+    },
+    {
+     "name": "AWS_DEFAULT_REGION",
+     "required": true,
+     "params": [
+      "region_name"
+     ],
+     "note": "or set a region in ~/.aws/config"
+    },
+    {
+     "name": "AWS_PROFILE",
+     "required": false,
+     "params": [
+      "profile_name"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "azure-identity",
+   "label": "Azure Identity",
+   "dist": "azure-identity",
+   "module": "azure.identity",
+   "names": [
+    "DefaultAzureCredential",
+    "EnvironmentCredential",
+    "AsyncDefaultAzureCredential"
+   ],
+   "docs": "https://learn.microsoft.com/python/api/azure-identity/azure.identity.environmentcredential",
+   "vars": [
+    {
+     "name": "AZURE_CLIENT_ID",
+     "required": false,
+     "note": "service principal; not needed with managed identity or az login"
+    },
+    {
+     "name": "AZURE_TENANT_ID",
+     "required": false
+    },
+    {
+     "name": "AZURE_CLIENT_SECRET",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "google-cloud",
+   "label": "Google Cloud client libraries",
+   "dist": "google-auth",
+   "module": "google.cloud",
+   "suffix": "Client",
+   "docs": "https://cloud.google.com/docs/authentication/application-default-credentials",
+   "vars": [
+    {
+     "name": "GOOGLE_APPLICATION_CREDENTIALS",
+     "required": false,
+     "params": [
+      "credentials"
+     ],
+     "note": "path to a service-account JSON file, not its contents; not needed with gcloud login or on GCP"
+    },
+    {
+     "name": "GOOGLE_CLOUD_PROJECT",
+     "required": false,
+     "params": [
+      "project"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sentry",
+   "label": "Sentry",
+   "dist": "sentry-sdk",
+   "module": "sentry_sdk",
+   "names": [
+    "init"
+   ],
+   "docs": "https://docs.sentry.io/platforms/python/configuration/options/",
+   "vars": [
+    {
+     "name": "SENTRY_DSN",
+     "required": true,
+     "params": [
+      "dsn"
+     ],
+     "position": 0,
+     "note": "Sentry stays disabled without it"
+    },
+    {
+     "name": "SENTRY_ENVIRONMENT",
+     "required": false,
+     "params": [
+      "environment"
+     ]
+    },
+    {
+     "name": "SENTRY_RELEASE",
+     "required": false,
+     "params": [
+      "release"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "twilio",
+   "label": "Twilio",
+   "dist": "twilio",
+   "module": "twilio.rest",
+   "names": [
+    "Client"
+   ],
+   "docs": "https://www.twilio.com/docs/libraries/reference/twilio-python",
+   "vars": [
+    {
+     "name": "TWILIO_ACCOUNT_SID",
+     "required": true,
+     "params": [
+      "username",
+      "account_sid"
+     ],
+     "position": 0
+    },
+    {
+     "name": "TWILIO_AUTH_TOKEN",
+     "required": true,
+     "params": [
+      "password"
+     ],
+     "position": 1
+    }
+   ]
+  },
+  {
+   "id": "postgres-libpq",
+   "label": "PostgreSQL (libpq defaults)",
+   "dist": null,
+   "module": "psycopg",
+   "also_modules": [
+    "psycopg2"
+   ],
+   "names": [
+    "connect"
+   ],
+   "only_if_no_args": true,
+   "docs": "https://www.postgresql.org/docs/current/libpq-envars.html",
+   "vars": [
+    {
+     "name": "PGHOST",
+     "required": false
+    },
+    {
+     "name": "PGPORT",
+     "required": false
+    },
+    {
+     "name": "PGDATABASE",
+     "required": false
+    },
+    {
+     "name": "PGUSER",
+     "required": false
+    },
+    {
+     "name": "PGPASSWORD",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "llama-index-openai",
+   "label": "LlamaIndex OpenAI",
+   "dist": "llama-index-llms-openai",
+   "module": "llama_index",
+   "names": [
+    "OpenAI",
+    "OpenAIEmbedding",
+    "OpenAIResponses"
+   ],
+   "docs": "https://docs.llamaindex.ai/en/stable/examples/llm/openai/",
+   "vars": [
+    {
+     "name": "OPENAI_API_KEY",
+     "required": true,
+     "params": [
+      "api_key"
+     ]
+    },
+    {
+     "name": "OPENAI_API_BASE",
+     "required": false,
+     "params": [
+      "api_base"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "llama-index-azure-openai",
+   "label": "LlamaIndex Azure OpenAI",
+   "dist": "llama-index-llms-azure-openai",
+   "module": "llama_index",
+   "names": [
+    "AzureOpenAI",
+    "AzureOpenAIEmbedding"
+   ],
+   "docs": "https://docs.llamaindex.ai/en/stable/examples/llm/azure_openai/",
+   "vars": [
+    {
+     "name": "AZURE_OPENAI_API_KEY",
+     "required": true,
+     "params": [
+      "api_key"
+     ],
+     "suppressed_by": [
+      "azure_ad_token_provider",
+      "use_azure_ad"
+     ]
+    },
+    {
+     "name": "AZURE_OPENAI_ENDPOINT",
+     "required": true,
+     "params": [
+      "azure_endpoint"
+     ]
+    },
+    {
+     "name": "OPENAI_API_VERSION",
+     "required": true,
+     "params": [
+      "api_version"
+     ]
+    }
+   ],
+   "also_dists": [
+    "openai"
+   ]
+  },
+  {
+   "id": "langchain-huggingface",
+   "label": "LangChain Hugging Face",
+   "dist": "langchain-huggingface",
+   "module": "langchain_huggingface",
+   "also_modules": [
+    "langchain_community",
+    "langchain"
+   ],
+   "names": [
+    "HuggingFaceEndpoint",
+    "HuggingFaceHub",
+    "HuggingFaceEndpointEmbeddings",
+    "HuggingFaceInferenceAPIEmbeddings"
+   ],
+   "docs": "https://python.langchain.com/docs/integrations/llms/huggingface_endpoint/",
+   "vars": [
+    {
+     "name": "HUGGINGFACEHUB_API_TOKEN",
+     "required": true,
+     "params": [
+      "huggingfacehub_api_token",
+      "api_key"
+     ],
+     "alternatives": [
+      "HF_TOKEN"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "langchain-init-chat-model",
+   "label": "LangChain init_chat_model",
+   "dist": "langchain",
+   "module": "langchain",
+   "names": [
+    "init_chat_model",
+    "init_embeddings"
+   ],
+   "provider_kw": "model_provider",
+   "docs": "https://python.langchain.com/docs/how_to/chat_models_universal_init/",
+   "model_routing": [
+    {
+     "prefixes": [
+      "azure_openai:"
+     ],
+     "vars": [
+      {
+       "name": "AZURE_OPENAI_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ]
+      },
+      {
+       "name": "AZURE_OPENAI_ENDPOINT",
+       "required": true,
+       "params": [
+        "azure_endpoint"
+       ]
+      },
+      {
+       "name": "OPENAI_API_VERSION",
+       "required": true,
+       "params": [
+        "api_version"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "openai:",
+      "gpt-",
+      "o1",
+      "o3",
+      "o4",
+      "text-embedding-"
+     ],
+     "vars": [
+      {
+       "name": "OPENAI_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "anthropic:",
+      "claude"
+     ],
+     "vars": [
+      {
+       "name": "ANTHROPIC_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "google_genai:",
+      "gemini"
+     ],
+     "vars": [
+      {
+       "name": "GOOGLE_API_KEY",
+       "required": true,
+       "params": [
+        "api_key",
+        "google_api_key"
+       ],
+       "alternatives": [
+        "GEMINI_API_KEY"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "groq:"
+     ],
+     "vars": [
+      {
+       "name": "GROQ_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "mistralai:",
+      "mistral"
+     ],
+     "vars": [
+      {
+       "name": "MISTRAL_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "fireworks:"
+     ],
+     "vars": [
+      {
+       "name": "FIREWORKS_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ],
+       "verified_by": "docs"
+      }
+     ]
+    }
+   ],
+   "verify": "other-entries"
+  },
+  {
+   "id": "crewai",
+   "label": "CrewAI (default LLM)",
+   "dist": "crewai",
+   "module": "crewai",
+   "names": [
+    "Agent"
+   ],
+   "docs": "https://docs.crewai.com/concepts/llms",
+   "vars": [
+    {
+     "name": "OPENAI_API_KEY",
+     "required": true,
+     "params": [
+      "llm"
+     ],
+     "note": "CrewAI agents use OpenAI unless you pass llm="
+    },
+    {
+     "name": "OPENAI_MODEL_NAME",
+     "required": false,
+     "params": [
+      "llm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crewai-serper",
+   "label": "CrewAI SerperDevTool",
+   "dist": "crewai-tools",
+   "module": "crewai_tools",
+   "names": [
+    "SerperDevTool"
+   ],
+   "docs": "https://docs.crewai.com/tools/serperdevtool",
+   "vars": [
+    {
+     "name": "SERPER_API_KEY",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "tavily",
+   "label": "Tavily",
+   "dist": "tavily-python",
+   "module": "tavily",
+   "also_modules": [
+    "langchain_tavily",
+    "langchain_community"
+   ],
+   "names": [
+    "TavilyClient",
+    "AsyncTavilyClient",
+    "TavilySearch",
+    "TavilyExtract",
+    "TavilySearchResults",
+    "TavilySearchAPIWrapper"
+   ],
+   "docs": "https://docs.tavily.com/sdk/python/reference",
+   "vars": [
+    {
+     "name": "TAVILY_API_KEY",
+     "required": true,
+     "params": [
+      "api_key",
+      "tavily_api_key"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chainlit-auth",
+   "label": "Chainlit authentication",
+   "dist": "chainlit",
+   "module": "chainlit",
+   "names": [
+    "password_auth_callback",
+    "header_auth_callback",
+    "oauth_callback",
+    "create_jwt"
+   ],
+   "docs": "https://docs.chainlit.io/authentication/overview",
+   "vars": [
+    {
+     "name": "CHAINLIT_AUTH_SECRET",
+     "required": true,
+     "note": "generate one with: chainlit create-secret"
+    }
+   ]
+  },
+  {
+   "id": "chainlit-oauth",
+   "label": "Chainlit OAuth",
+   "dist": "chainlit",
+   "module": "chainlit",
+   "names": [
+    "oauth_callback"
+   ],
+   "docs": "https://docs.chainlit.io/authentication/oauth",
+   "vars": [
+    {
+     "name": "CHAINLIT_URL",
+     "required": false,
+     "note": "also set OAUTH_<PROVIDER>_CLIENT_ID and OAUTH_<PROVIDER>_CLIENT_SECRET for each provider you enable"
+    }
+   ]
+  },
+  {
+   "id": "langsmith",
+   "label": "LangSmith tracing (optional)",
+   "dist": "langsmith",
+   "import_prefixes": [
+    "langchain",
+    "langchain_core",
+    "langgraph",
+    "langsmith"
+   ],
+   "module": "langsmith",
+   "names": [],
+   "docs": "https://docs.smith.langchain.com/",
+   "vars": [
+    {
+     "name": "LANGSMITH_TRACING",
+     "required": false,
+     "alternatives": [
+      "LANGCHAIN_TRACING_V2"
+     ],
+     "verified_by": "docs"
+    },
+    {
+     "name": "LANGSMITH_API_KEY",
+     "required": false,
+     "alternatives": [
+      "LANGCHAIN_API_KEY"
+     ]
+    },
+    {
+     "name": "LANGSMITH_PROJECT",
+     "required": false,
+     "alternatives": [
+      "LANGCHAIN_PROJECT"
+     ],
+     "verified_by": "docs"
+    },
+    {
+     "name": "LANGSMITH_ENDPOINT",
+     "required": false,
+     "alternatives": [
+      "LANGCHAIN_ENDPOINT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chainlit-data",
+   "label": "Chainlit data layer (optional)",
+   "dist": "chainlit",
+   "module": "chainlit",
+   "names": [],
+   "import_prefixes": [
+    "chainlit"
+   ],
+   "docs": "https://docs.chainlit.io/data-layers/overview",
+   "vars": [
+    {
+     "name": "DATABASE_URL",
+     "required": false,
+     "note": "set to turn on Chainlit's built-in chat history storage"
+    },
+    {
+     "name": "LITERAL_API_KEY",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "crewai-llm",
+   "label": "CrewAI LLM",
+   "dist": "crewai",
+   "module": "crewai",
+   "names": [
+    "LLM"
+   ],
+   "docs": "https://docs.crewai.com/concepts/llms",
+   "model_routing": [
+    {
+     "prefixes": [
+      "azure/"
+     ],
+     "vars": [
+      {
+       "name": "AZURE_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ]
+      },
+      {
+       "name": "AZURE_API_BASE",
+       "required": true,
+       "params": [
+        "base_url",
+        "api_base",
+        "endpoint"
+       ],
+       "alternatives": [
+        "AZURE_ENDPOINT"
+       ]
+      },
+      {
+       "name": "AZURE_API_VERSION",
+       "required": false,
+       "params": [
+        "api_version"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "anthropic/",
+      "claude"
+     ],
+     "vars": [
+      {
+       "name": "ANTHROPIC_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "gemini/",
+      "gemini"
+     ],
+     "vars": [
+      {
+       "name": "GEMINI_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ],
+       "alternatives": [
+        "GOOGLE_API_KEY"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "bedrock/"
+     ],
+     "vars": [
+      {
+       "name": "AWS_REGION_NAME",
+       "required": true,
+       "params": [
+        "region_name"
+       ],
+       "alternatives": [
+        "AWS_DEFAULT_REGION"
+       ]
+      }
+     ]
+    },
+    {
+     "prefixes": [
+      "openai/",
+      "gpt-",
+      "o1",
+      "o3",
+      "o4"
+     ],
+     "vars": [
+      {
+       "name": "OPENAI_API_KEY",
+       "required": true,
+       "params": [
+        "api_key"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
