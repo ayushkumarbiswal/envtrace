@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "envtrace"
 version = "0.1.0"
-description = "Find the environment variables a Python project and its SDKs need, and write an empty .env.example."
+description = "Generate a .env.example for any Python project by reading its code, including the variables SDKs like OpenAI read on their own."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"

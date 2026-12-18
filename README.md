@@ -1,102 +1,183 @@
 # envtrace
 
-Find the environment variables a Python project needs — in its own code, its config files and
-the SDKs it uses — and write an empty `.env.example` for developers to fill in.
+**Generate a `.env.example` for any Python project by reading its code.**
+
+envtrace scans your project and lists every environment variable it needs — including the
+ones that SDKs such as OpenAI, Azure OpenAI or Sentry read on their own, which never appear in
+your code. You get an empty template to fill in with your own values.
+
+It only reads code. It never opens your `.env` file or sends anything over the network.
 
 ```console
-$ pip install envtrace
-$ envtrace scan            # print the template
-$ envtrace write           # create .env.example, or add what is missing to it
-$ envtrace check           # exit 1 in CI when a required variable is not listed
+pip install envtrace
+envtrace scan
 ```
 
-**envtrace reads code, never secrets.** It does not open `.env` values, makes no network calls,
-and has no dependencies.
+## Why
 
-## What it finds
+Setting up a project usually means hunting for environment variable names: searching the code
+for `os.getenv`, reading SDK docs, and finding out at run time that something was missed.
+Similar services also use confusingly different names. Azure OpenAI through the `openai` SDK
+needs `AZURE_OPENAI_API_KEY`, the same service through LiteLLM needs `AZURE_API_KEY`, and plain
+OpenAI needs `OPENAI_API_KEY`.
 
-**Your code**
+envtrace works this out from the code, so the template matches what the project actually uses.
 
-- `os.getenv`, `os.environ[...]`, `os.environ.get`, including aliases and names kept in constants
-- [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) `BaseSettings`
-  (prefixes, aliases, defaults), [django-environ](https://django-environ.readthedocs.io/),
-  [environs](https://github.com/sloria/environs) and
-  [python-decouple](https://github.com/HBNetwork/python-decouple)
-- `${VAR}` placeholders in `docker-compose` and YAML/TOML/INI config files
-- lists of names such as `REQUIRED_ENV_VARS = [...]` and settings like `api_key_env="..."`
+## Example
 
-**Variables SDKs read by themselves**
+Take a small project:
 
-Calling `OpenAI()` makes the SDK read `OPENAI_API_KEY` even though your code never mentions it.
-envtrace detects the clients you create and adds their variables — unless you pass the value
-yourself (`OpenAI(api_key=...)`).
+```python
+# app/settings.py
+from pydantic_settings import BaseSettings
 
-It also tells look-alikes apart: `AzureOpenAI()` needs `AZURE_OPENAI_API_KEY`,
-`AZURE_OPENAI_ENDPOINT` and `OPENAI_API_VERSION`, while LiteLLM's `completion(model="azure/...")`
-needs `AZURE_API_KEY`, `AZURE_API_BASE` and `AZURE_API_VERSION`.
+class Settings(BaseSettings):
+    database_url: str
+    secret_key: str
+    debug: bool = False
+```
 
-Covered today: OpenAI, Azure OpenAI, Anthropic, Google Gemini, Mistral, Groq, Cohere, Pinecone,
-Hugging Face, LangChain (OpenAI, Azure, Anthropic, Gemini, Hugging Face, `init_chat_model`),
-LangSmith, LlamaIndex (OpenAI, Azure), LiteLLM, CrewAI, Tavily, Chainlit, AWS (boto3),
-Azure Identity, Google Cloud, Sentry, Twilio and PostgreSQL (libpq).
+```python
+# app/ai.py
+import sentry_sdk
+from openai import AzureOpenAI
 
-Every SDK entry is checked in CI against the SDK's own source code, so a renamed variable fails
-the build instead of producing a wrong template.
+sentry_sdk.init()
+client = AzureOpenAI(api_version="2024-10-21")
+```
 
-## The template
+```yaml
+# docker-compose.yml
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+```
+
+`envtrace scan` prints (header and documentation links trimmed):
 
 ```ini
 # --- Required by your code and config files ---
-# app/config.py:5
+# app/settings.py:5
 DATABASE_URL=
+# docker-compose.yml:5
+POSTGRES_PASSWORD=
+# app/settings.py:6
+SECRET_KEY=
 
 # --- Optional in your code and config files (they have a default) ---
-# app/main.py:9
-# PORT=
+# app/settings.py:7
+# DEBUG=
 
-# --- Azure OpenAI (openai SDK), read by the SDK itself (used at app/llm.py:8) ---
+# --- Azure OpenAI (openai SDK), read by the SDK itself (used at app/ai.py:5) ---
 AZURE_OPENAI_API_KEY=
 AZURE_OPENAI_ENDPOINT=
-# OPENAI_API_VERSION is not listed: the code passes api_version itself
+# AZURE_OPENAI_AD_TOKEN=
+
+# --- Sentry, read by the SDK itself (used at app/ai.py:4) ---
+# Sentry stays disabled without it
+SENTRY_DSN=
+# SENTRY_ENVIRONMENT=
+# SENTRY_RELEASE=
 ```
 
-Optional variables are commented out on purpose: an empty `PORT=` would replace the code's default
-with an empty string.
+A few things to notice:
 
-`envtrace write` never rewrites or deletes lines in an existing file. It appends what is missing
-and reports names it no longer finds in the code.
+- `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` and `SENTRY_DSN` are not in the code at all.
+  The SDKs read them when `AzureOpenAI()` and `sentry_sdk.init()` run.
+- `OPENAI_API_VERSION` is left out because the code passes `api_version` itself.
+- Optional variables are commented out. An empty `DEBUG=` would replace the code's default with
+  an empty string.
 
-## In CI
+## Commands
+
+| Command | What it does |
+|---|---|
+| `envtrace scan [PATH]` | Print the template. Nothing is written. `--json` for machine-readable output. |
+| `envtrace write [PATH]` | Create `.env.example`, or add only the missing variables to an existing one. It never edits or deletes your lines. `-o FILE` to choose the file. |
+| `envtrace check [PATH]` | Exit with code 1 if a required variable is missing from `.env.example`. Use it in CI. |
+
+Test files are skipped by default; add `--include-tests` to scan them.
+
+## Use it in CI
 
 ```yaml
 - run: pip install envtrace
 - run: envtrace check
 ```
 
-`check` fails when a variable needed on every run is missing from `.env.example`. Variables read
-only inside an `if`/`match`/`except` branch (for example, one of several selectable providers)
-are listed but not enforced; add `--strict` to enforce them too. `--json` gives machine-readable
-output.
+When someone adds a variable to the code but forgets the template, the build fails:
 
-## How well it works
+```console
+$ envtrace check
+missing (required): SENTRY_DSN  [Sentry; app/ai.py:4]
+missing (optional): AZURE_OPENAI_AD_TOKEN
+missing (optional): DEBUG
+missing (optional): SENTRY_ENVIRONMENT
+missing (optional): SENTRY_RELEASE
+```
 
-Tested on 63 open-source projects that ship their own `.env.example` (Chainlit cookbook, CrewAI
-examples, gpt-researcher, graphiti, mem0, chat-langchain, crawl4ai), envtrace found 231 of the 277
-variables their maintainers listed (**83%**). Frontend-only `NEXT_PUBLIC_*`/`VITE_*` variables are
-excluded from that count, and a documented alternative name counts as found.
+Only the required one fails the build; optional ones are listed for information.
 
-Known gaps:
+Variables read only inside an `if`, `match` or `except` branch (for example, one of several
+selectable providers) are listed in the template but not enforced. Add `--strict` to enforce
+them too.
 
-- Settings chosen at run time from data (for example, a provider name read from a YAML file and
-  mapped to a key) cannot be resolved statically.
-- Large multi-provider apps that keep each provider in its own module get every provider's key
-  marked as required; `check` only enforces the ones outside branches, but the template is long.
-- Variables used only by non-Python code (frontends, shell scripts) are not scanned.
+## What it understands
+
+**Your code**
+
+- `os.getenv(...)`, `os.environ[...]` and `os.environ.get(...)`, including aliases and names
+  stored in constants
+- [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/),
+  [django-environ](https://django-environ.readthedocs.io/),
+  [environs](https://github.com/sloria/environs) and
+  [python-decouple](https://github.com/HBNetwork/python-decouple)
+- lists such as `REQUIRED_ENV_VARS = ["..."]` and settings such as `api_key_env="..."`
+
+**Config files**
+
+- `${VAR}` placeholders in `docker-compose.yml` and other YAML, TOML and INI files
+
+**SDKs that read variables on their own**
+
+OpenAI, Azure OpenAI, Anthropic, Google Gemini, Mistral, Groq, Cohere, Pinecone, Hugging Face,
+LangChain, LangSmith, LlamaIndex, LiteLLM, CrewAI, Tavily, Chainlit, AWS (boto3), Azure Identity,
+Google Cloud, Sentry, Twilio and PostgreSQL (libpq).
+
+Each SDK entry is checked in CI against that SDK's source code, so a renamed variable breaks the
+build instead of producing a wrong template. (PostgreSQL is the exception: its variables are read
+by the C library libpq, so that entry follows the PostgreSQL documentation.)
+
+## How accurate is it?
+
+We ran envtrace on 63 open-source projects that ship their own hand-written `.env.example`,
+from the Chainlit cookbook, CrewAI examples, gpt-researcher, graphiti, mem0, chat-langchain and
+crawl4ai. It found 231 of the 277 variables their maintainers listed (**83%**). Frontend-only
+variables such as `NEXT_PUBLIC_*` were left out of that count.
+
+What it cannot do yet:
+
+- **Values chosen at run time.** If a provider name comes from a YAML file and the code picks the
+  key from it, envtrace cannot follow that.
+- **Very large multi-provider apps.** When each provider lives in its own module, every
+  provider's key is marked required. `check` only enforces the ones outside branches, but the
+  template gets long.
+- **Non-Python code.** Variables used only by a frontend or shell scripts are not scanned.
+
+## Safety
+
+- Reads source code only. It never reads the values in your `.env` files.
+- Makes no network calls and has no dependencies.
+- A test checks that secret values from a `.env` file never appear in any output.
 
 ## Contributing
 
-New SDK entries live in `src/envtrace/data/registry.json`. See [CONTRIBUTING.md](CONTRIBUTING.md).
+To add an SDK or fix an entry, edit `src/envtrace/data/registry.json`. The
+[contributing guide](https://github.com/ayushkumarbiswal/envtrace/blob/main/CONTRIBUTING.md)
+explains the format and how entries are checked.
 
 ## License
 
-MIT
+[MIT](https://github.com/ayushkumarbiswal/envtrace/blob/main/LICENSE)
